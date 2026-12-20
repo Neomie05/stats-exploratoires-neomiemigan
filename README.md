@@ -64,6 +64,9 @@ Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
 
 *Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
 
+J'ai utilisé chatgpt pour reformuler les questions et clarifié l'approche pour y répondre
+J'ai utilisé claude code pour vérifier si j'utilise les bonnes méthode et valider le résultat
+
 ## Sources
 
 - Données : *la citation donnée en bas de la fiche du jeu*
