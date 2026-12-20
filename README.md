@@ -1,38 +1,25 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Les biopics au cinéma : entre représentation des personnalités et succès commercial
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Équipe :** Néomie Migan · Statistiques exploratoires · 20 décembre 2026
 
-# Titre de votre projet
-
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+**Jeu de données :** biopics ([fiche](catalogue/biopics/FICHE.md))
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+Je voulais savoir si le type de personnalité racontée dans un biopic a un lien avec son succès en salles, et quelle place ont les femmes dans ces films. Mes trois questions de départ :
+1. Les recettes changent-elles selon le domaine de notoriété de la personne racontée ?
+2. Quelle est la part des femmes, selon le domaine ?
+3. Les films américains rapportent-ils plus que les films britanniques ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Les données viennent de FiveThirtyEight, qui a sélectionné des biopics à partir d'IMDb (films US, UK et canadiens, de 1915 à 2014). Une ligne correspond à une personne racontée dans un film : 761 lignes, toutes gardées. Pour les recettes, j'ai fait un second tableau avec une ligne par film (673 films), pour ne pas compter plusieurs fois la recette d'un même film.
 
 ## Reproduire l'analyse
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+git clone https://github.com/Neomie05/stats-exploratoires-neomiemigan.git
+cd stats-exploratoires-neomiemigan
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
@@ -41,33 +28,25 @@ Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
-
-1. 
-2. 
-3. 
-
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
+1. **Le domaine compte, mais pas tant que ça :** les biopics de chanteurs ont une recette médiane de 30,8 M$ contre 1,3 M$ pour les écrivains. L'ANOVA est significative (p = 0,002), mais le domaine n'explique qu'environ 9 % des écarts (η² = 0,087).
+2. **Les femmes sont sous-représentées :** elles ne sont que 23,3 % des personnes racontées, avec de grosses différences selon le domaine (0 % chez les humoristes, 51,6 % chez les acteurs/actrices).
+3. **Les films US rapportent plus aux États-Unis que les films UK :** médianes de 9,6 M$ contre 1,2 M$ (test de Welch, p ≈ 10⁻¹²), et l'écart tient avant comme après 2000.
 
 ## Limites
 
-- 
-- 
+- La sélection n'est pas aléatoire (FiveThirtyEight, à partir d'IMDb) : on ne peut pas généraliser à tous les biopics.
+- 42,6 % des recettes manquent (89 % avant 1980), et ce sont des recettes américaines seulement, sans le budget : on ne peut pas parler de rentabilité, et les films britanniques sont désavantagés.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+Projet réalisé seule.
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
-
-J'ai utilisé chatgpt pour reformuler les questions et clarifié l'approche pour y répondre
-J'ai utilisé claude code pour vérifier si j'utilise les bonnes méthode et valider le résultat
+- **ChatGPT :** pour reformuler mes questions et clarifier l'approche pour y répondre.
+- **Claude Code :** pour vérifier si j'utilisais les bonnes méthodes et valider mes résultats tout au long du notebook. Il m'a aussi proposé des formulations pour certaines lectures (parties 2 et 3), a écrit le code des parties 4 et 5, et a rédigé la partie 6 et ce README à partir de mes réponses, que j'ai relus.
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Données : FiveThirtyEight. *'Straight Outta Compton' Is The Rare Biopic Not About White Dudes*, données `biopics/biopics.csv`. https://github.com/fivethirtyeight/data. Licence CC BY 4.0.
+- Code repris d'un site ou d'un tutoriel : aucun, à part le modèle du cours.
